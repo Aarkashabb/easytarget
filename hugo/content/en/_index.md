@@ -17,9 +17,9 @@ hero_scenarios:
   - label: "Reports"
     nodes: ["Monobank API", "Data checks", "Google Sheets", "Dashboard", "Telegram"]
     caption: "Balances and spend are collected on a schedule, checked, and merged into one sheet and dashboard."
-  - label: "Inventory"
-    nodes: ["Orders", "Sync", "Shopify", "Sheets", "Alerts"]
-    caption: "Stock levels sync between the store and the central base: only changed rows are written."
+  - label: "Sales"
+    nodes: ["Schedule", "Matching", "Sitniks CRM", "Product list", "Google Sheets"]
+    caption: "Every day on a schedule, Sitniks orders are matched to products and the day's sales are written to a Google Sheet."
   - label: "AI agent"
     nodes: ["Telegram", "Gemini / LLM", "Google Tasks", "Knowledge base", "Sheets"]
     caption: "A Telegram message becomes a structured task: the model detects intent and the sheet keeps the audit trail."
