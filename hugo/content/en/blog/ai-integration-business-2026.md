@@ -1,8 +1,8 @@
 ---
-title: "AI Integration in Business: Where to Start in 2026"
+title: "AI Integration in Business: Where to Start (2026 Guide)"
 date: 2026-06-16
 lastmod: 2026-11-16
-description: "A practical guide to AI integration: where AI delivers maximum ROI and how to connect OpenAI or Claude to existing N8N and Make workflows without complexity."
+description: "AI integration in business processes: where AI pays off, how to add OpenAI or Claude to N8N and Make workflows, and how to choose the first process to automate."
 tags: ["AI", "OpenAI", "N8N", "Make", "Automation"]
 keywords: ["AI integration business", "connect openai to n8n", "AI customer support automation", "AI lead qualification", "AI document processing"]
 author: "Ivan Blagoveshchenskiy"
@@ -136,3 +136,25 @@ Before sending customer data to external LLM APIs, clarify your privacy requirem
 For an overview of scenarios, pricing and cases, see [AI integration for business](/en/ai-integration-business/).
 
 Need help implementing AI in your business processes? We build AI automations tailored to specific use cases. [Book a free consultation →](https://calendly.com/blagoveshchenskyivan/30min)
+
+## FAQ
+
+### What is AI integration in business processes?
+
+It means adding an AI model, such as OpenAI or Claude, as one step in an existing workflow: classifying requests, drafting replies, extracting data from documents or summarizing text. The workflow still handles triggers, checks and routing, and a person reviews the cases the model is unsure about.
+
+### Where should a business start with AI integration?
+
+Start with one repetitive process that has clear rules and a result you can measure, for example sorting incoming requests or processing documents. Test it on 20-50 real examples before full deployment and keep a fallback to a human.
+
+### What should we automate first?
+
+Choose the process that takes the most repetitive manual time, has predictable inputs and where a mistake is easy to catch. If you are unsure, an [express automation audit](/en/automation-audit/) ranks candidates before you build anything.
+
+### Can AI be added to an existing N8N or Make workflow?
+
+Yes. An AI node can be added as one step in an existing scenario, with logging of the model's answers and a route to a person when confidence is low.
+
+### Is there an example of an AI task manager?
+
+Yes, see the [AI task management case](/en/portfolio/ai-task-management/) for how AI-assisted task handling can be built into a workflow.
