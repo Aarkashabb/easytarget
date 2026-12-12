@@ -1,0 +1,3 @@
+{{- /* Title with brand suffix; suffix dropped when the full title would exceed 60 chars (SERP truncation). Usage: partial "seo-title.html" . */ -}}
+{{- $suffix := printf " — %s" .Site.Params.siteName -}}
+{{- if gt (add (strings.RuneCount .Title) (strings.RuneCount $suffix)) 60 }}{{ .Title }}{{ else }}{{ .Title }}{{ $suffix }}{{ end -}}
