@@ -1,6 +1,6 @@
 ---
-title: "Financial Reporting Automation"
-description: "A controlled pilot for one management-reporting route: sources, checks, exception handling, acceptance criteria and handover to the process owner."
+title: "Financial Reporting Automation: Pilot, Controls, Exceptions"
+description: "How to automate financial and management reporting: one controlled route, source checks, budget and plan-versus-actual variances, exception handling and owner handover."
 date: 2026-09-30
 lastmod: 2026-11-11
 slug: "financial-reporting-automation"
@@ -59,6 +59,17 @@ The route below is an illustration of a monthly management report with plan-vers
 | Delivery | Builds the report and sends it to the agreed channel: email, Slides or a sheet | Run status and report version are written to the log | A delivery failure triggers a rerun from the log |
 
 The same route works for budgeting automation: the plan comes from an agreed budget sheet, and variances reach the owner for review before the report is sent.
+
+## Budgeting and plan-versus-actual automation
+
+Budgeting is one of the most practical first routes because the inputs are usually already in a budget sheet. The workflow reads the agreed plan, compares it with actuals from the agreed source and flags variances above a threshold the owner sets.
+
+- The plan comes from one approved budget sheet, not from several copies.
+- Actuals come from an accounting-system export, CRM or ad accounts, depending on the route.
+- Variances above the threshold go to the owner for review before the report is sent.
+- Every run and status is written to a log, so a questioned figure can be traced.
+
+This does not replace budgeting methodology or the finance team's judgment: the rules and thresholds stay with the process owner.
 
 ## How a workflow helps control data quality
 
@@ -123,3 +134,11 @@ Suitable sources are those for which access, fields, close period, metric rules 
 ### What is needed for a pilot plan?
 
 Bring one report, a source map, methodology owner, metric definitions, known exceptions, delivery format and access information.
+
+### Is this accounting automation?
+
+The pilot covers the data flow of one management report: collecting, checking, routing and delivering figures. It does not replace bookkeeping, an accounting system or the accountant's review.
+
+### What can be automated in budgeting?
+
+Typical steps are loading the approved plan, pulling actuals, calculating plan-versus-actual variances by agreed formulas, flagging variances above a threshold and delivering the report to the owner. The budgeting methodology and approval stay with the business.
