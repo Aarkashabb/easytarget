@@ -3,6 +3,8 @@ title: "Banking Data Integration & Financial Tracking"
 description: "Banking data integration: automated daily multi-account balance tracking and transaction logging with the Monobank API."
 date: 2023-10-12
 weight: 1
+long_form: true
+faq_markdown: true
 industry: "banking"
 industry_label: "Banking"
 platform: "N8N"
@@ -32,10 +34,61 @@ result_label: "manual checking eliminated"
 complexity_summary: "Multiple API layers · Real-time sync"
 ---
 
-## How We Secured Your Financial Data
+## Project at a glance
 
-Since this project involved transmitting sensitive banking data, security was paramount. Learn about the best practices we applied: [Security Best Practices for No-Code Automation](/en/blog/security-best-practices-no-code-automation/).
+- Platform: n8n.
+- Systems: the Monobank API and Google Sheets.
+- Schedule: a daily run at 15:00 UTC.
+- Scope: reading balances and transactions from several accounts and logging them. The workflow does not move money.
 
-## Need a Similar Integration?
+## The task
 
-Start with our guide on [Getting Started with Self-Hosted N8N](/en/blog/start-with-self-hosted-n8n/) to estimate your project costs and [calculate ROI for workflow automation](/en/blog/calculating-roi-workflow-automation/).
+Daily banking work meant checking several accounts one by one and comparing statements by hand. The goal was to track balances across multiple accounts every day without manual intervention, and to keep a record of transactions in one place that finance can read.
+
+## How it works
+
+1. **Daily trigger.** A scheduled trigger starts the run at 15:00 UTC every day.
+2. **Data from Monobank.** HTTP requests fetch the data for each account from the Monobank API.
+3. **Balances in Sheets.** Balance data from all accounts is aggregated in Google Sheets, so the current position is visible in one table.
+4. **Transaction log.** Transactions are logged automatically and enriched, and each one gets a category.
+5. **Retries.** If a request fails, the workflow retries with exponential backoff: each new attempt waits longer than the last one.
+
+The stack is the Monobank API, Google Sheets API, HTTP requests, JavaScript for the data handling and a cron trigger.
+
+## Results
+
+- Manual statement checking is eliminated: 5+ hours per month saved.
+- Account balances are visible in one place.
+- Transactions are categorized automatically.
+- A complete audit trail.
+
+The 5+ hours per month is the figure recorded for this case.
+
+## What to check before a similar build
+
+- API limits. Bank APIs limit how often you can request statements, which is why retries with backoff matter. Check the current limits in the bank's documentation.
+- Where the access token is stored. It should sit in the credentials store of n8n, never inside the workflow itself.
+- How transactions are categorized and who keeps the rules up to date.
+- Who can open the Google Sheet, because it holds financial data.
+
+## Related reading
+
+Banking data is sensitive. We describe the practices we use in [security best practices for no-code automation](/en/blog/security-best-practices-no-code-automation/). To estimate your own savings, read [how to calculate ROI for workflow automation](/en/blog/calculating-roi-workflow-automation/). See also [financial reporting automation](/en/blog/avtomatizatsiya-finansovoy-otchetnosti/).
+
+## FAQ
+
+### Can the workflow make payments?
+
+No. The scope of this project is reading balances and transactions and logging them.
+
+### Does it work with other banks?
+
+In this project the source is Monobank. Another bank needs its own API, and the scope depends on what that API offers.
+
+### What happens if the bank API is temporarily unavailable?
+
+The workflow retries with exponential backoff, which helps a short outage not to leave a gap in the data.
+
+### How much does a similar integration cost?
+
+It depends on the number of accounts, the bank API and the reporting you need. The [pricing](/en/tsiny/) page gives reference points, and an [automation audit](/en/automation-audit/) helps when the scope is unclear.
