@@ -37,22 +37,24 @@ complexity_summary: "Multi-conditional branching · Real-time webhooks"
 
 ## Project at a glance
 
+- Client: a property management company with more than 2000 apartments.
 - Platform: n8n, driven by a webhook.
-- Systems: a Google Sheets reference table, a CRM and Manychat for messages.
+- Systems: a Google Sheets reference table, a CRM and a Telegram bot in Manychat.
 - Response time: under one second for an account lookup.
 - Logic: several conditions decide the balance category and what the customer is told.
 
 ## The task
 
-The business needed customers to be able to check an account, see its balance and learn about overdue debt without waiting for a person. The task was to automate account verification, balance tracking and debt notifications, with a real-time webhook so that an answer comes back while the customer is still waiting. Handled by hand, every such question is a support request.
+The client is a property management company with more than 2000 apartments. Every owner can check in a Telegram chatbot whether their personal account has a debt or an overpayment, without waiting for a person. The task was to automate account verification, balance tracking and debt notifications, with a real-time webhook so that an answer comes back while the customer is still waiting. Handled by hand, every such question is a support request.
 
 ## How it works
 
-1. **Webhook lookup.** A webhook receives an account lookup request in real time.
+1. **Webhook lookup.** When an owner enters their account number in the Manychat Telegram bot, a webhook receives the lookup request in real time.
 2. **Reference table.** The account is checked against a reference table kept in Google Sheets.
-3. **Balance calculation.** The balance is calculated dynamically and put into a category, for example whether the account is in good standing or in debt. Several branching conditions decide the outcome.
+3. **Balance calculation.** The balance is calculated dynamically and put into a category, for example whether the account has a debt or an overpayment. Several branching conditions decide the outcome.
 4. **Notifications.** When a debt is found, the notification goes out through Manychat, which makes the system multi-channel.
-5. **Response.** The caller gets an answer in under one second.
+5. **Account not found.** If no account matches the number, the owner gets a message that no account with this number was found and is asked to contact a manager. The manager receives a notification at the same time, so an unregistered or mistyped account does not go unnoticed.
+6. **Response.** In every case the owner gets an answer in under one second.
 
 ## Results
 
@@ -67,7 +69,7 @@ We do not publish the number of requests or the saved support hours, because the
 
 - Where the source of truth for balances lives, and how fresh a Google Sheets reference table can be kept.
 - How an account is matched to a customer: phone, ID or something else.
-- What the customer sees when the account is not found.
+- Who handles accounts that are not found. Here the owner is told to contact a manager, and the manager is notified in parallel.
 - The messaging rules of each channel connected to Manychat, including who may receive debt notices.
 
 ## Related reading
@@ -82,11 +84,15 @@ A customer asks at an unpredictable moment and expects an answer at once. A webh
 
 ### What happens if the account is not found?
 
-The answer depends on the branch logic agreed at the start. It should be defined in the requirements so that the customer gets a clear message.
+The owner gets a message that no account with this number was found and is asked to contact a manager. The manager is notified in parallel, so the case can be checked.
 
 ### Which channels can receive notifications?
 
-The ones connected through Manychat. The exact list depends on the client's Manychat setup.
+In this project the channel is a Telegram bot in Manychat. Other channels connected to Manychat are possible, depending on the setup.
+
+### Can the bot make payments?
+
+No. It only calculates and shows the balance, debt or overpayment. There are no payments in the workflow.
 
 ### How much does a similar system cost?
 
