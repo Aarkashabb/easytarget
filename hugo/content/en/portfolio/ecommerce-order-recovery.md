@@ -37,13 +37,14 @@ complexity_summary: "Complex nested extraction · Advanced transformation"
 ## Project at a glance
 
 - Platform: n8n, 12 nodes.
-- Systems: an e-commerce store backend (via its API) and Google Sheets.
+- Systems: KeyCRM (via its API) and Google Sheets.
+- Scale: the store's flow in KeyCRM is about 150-200 orders a day on average.
 - Type: a single-run recovery workflow, not a scheduled sync.
 - Output: a clean product catalogue built from historical orders.
 
 ## The task
 
-The store's backend held more than five years of order history, but the data was not usable for analysis. Product details sat inside the orders, one order at a time. To get a catalogue, every order had to be opened, its products read out and the repeats merged. The goal was to recover the history, extract the product information and fill a database that business intelligence could work with.
+The store's orders live in KeyCRM, which held more than five years of order history, but the data was not usable for analysis. Product details sat inside the orders, one order at a time. To get a catalogue, every order had to be opened, its products read out and the repeats merged. The goal was to recover the history, extract the product information and fill a database that business intelligence could work with.
 
 ## How it works
 
@@ -70,7 +71,7 @@ It was built to run once as a recovery operation. Ongoing sync between a shop an
 
 ## Related reading
 
-[How to calculate ROI for workflow automation](/en/blog/calculating-roi-workflow-automation/) shows how to value recovered data. For other store workflows, see [e-commerce automation in 2026](/en/blog/ecommerce-automation-2026/) and the [pricing](/en/tsiny/) page.
+[How to calculate ROI for workflow automation](/en/blog/calculating-roi-workflow-automation/) shows how to value recovered data. Another KeyCRM project is the [SadiControl to KeyCRM sync](/en/portfolio/sadicontrol-keycrm-sync/). For other store workflows, see [e-commerce automation in 2026](/en/blog/ecommerce-automation-2026/) and the [pricing](/en/tsiny/) page.
 
 ## FAQ
 
@@ -82,7 +83,7 @@ The task was to recover history once and build a catalogue from it. After that, 
 
 Not in this project. The workflow recovered historical data. Keeping the catalogue current would be a separate workflow.
 
-### What if the store API has strict limits?
+### What if the KeyCRM API has strict limits?
 
 Pagination and batch writes exist for this reason: the workflow takes data in portions. Limits still have to be checked for each store before the build.
 

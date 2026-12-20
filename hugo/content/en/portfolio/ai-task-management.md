@@ -38,12 +38,13 @@ complexity_summary: "AI integration · Real-time messaging"
 
 - Platform: n8n, with an AI agent node.
 - Systems: Telegram (bot), Google Gemini, Google Tasks and Google Sheets.
-- Input: free-form messages written in a chat.
+- Input: free-form messages, dictated by voice or typed in a chat.
+- Built as a personal tool for our own task management.
 - Output: structured tasks in Google Tasks and a log of every message.
 
 ## The task
 
-The goal was an intelligent task planning system that understands natural-language commands from Telegram and turns them into structured tasks. The person writes the way they normally write in a chat, and does not open a task app or fill in fields. The system has to work out whether a message is a task at all.
+The goal was an intelligent task planning system that understands natural-language commands from Telegram and turns them into structured tasks. It started as a tool for our own use: the task is dictated or typed in the chat and lands in the author's own Google Tasks. The person writes the way they normally write in a chat, and does not open a task app or fill in fields. The system has to work out whether a message is a task at all.
 
 ## How it works
 
@@ -84,6 +85,10 @@ The AI agent. It reads the message and decides whether to create a task. Message
 ### Can I use a different AI model?
 
 n8n supports several providers. This project uses Gemini, and a different model would need a short test on your own messages.
+
+### Is this a client project?
+
+No. It is a personal tool built for our own task management, which is why it is a good example of how little a useful AI assistant needs.
 
 ### Where are the messages stored?
 
