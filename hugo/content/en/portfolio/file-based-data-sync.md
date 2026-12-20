@@ -39,12 +39,12 @@ complexity_summary: "Dual-trigger architecture · File processing"
 
 - Platform: n8n, 7 nodes.
 - Systems: Google Drive (incoming Excel files) and Google Sheets (central database).
-- Data: debt records delivered as Excel files.
+- Data: debt and overpayment per account, delivered as Excel files by an accountant.
 - Triggers: a daily schedule and detection of a newly uploaded file.
 
 ## The task
 
-Debt data arrived as Excel files placed in a Google Drive folder. The business needed all of it in one central Google Sheets database, in one consistent format. Importing by hand meant opening each file, copying rows, fixing formats and hoping nothing was skipped. The goal was to remove that step and keep the central sheet in sync with whatever lands in the folder.
+An accountant uploads several Excel files with debt data to a Google Drive folder, and the files show which account owes money and which has overpaid. The business needed all of it in one central Google Sheets database, in one consistent format. Importing by hand meant opening each file, copying rows, fixing formats and hoping nothing was skipped. The goal was to remove that step and keep the central sheet in sync with whatever lands in the folder, so that nobody has to read the files to see who has a debt or an overpayment.
 
 ## How it works
 
@@ -63,6 +63,7 @@ The stack also includes error handling for the file and sheet steps. The schedul
 
 - The manual file import is gone: the case metric is 0 manual imports.
 - Data goes from the file to the central sheet without retyping, so there are fewer data-entry errors.
+- The debt or overpayment of each account is read from the files automatically.
 - The history of processed files is kept.
 - Both modes work: a daily sync and on-demand uploads.
 
@@ -72,7 +73,7 @@ We do not publish volumes or time savings for this case, because they were not m
 
 - Is the file layout stable? Parsing depends on the same columns and header row every time.
 - Which column identifies a record, so that a repeated file updates data instead of duplicating it?
-- Who uploads the files, and who has access to the folder?
+- Who uploads the files, and who has access to the folder? Here it is an accountant, who only has to drop the files into the folder.
 - What counts as a bad file, and who should be told about it?
 
 ## Related reading

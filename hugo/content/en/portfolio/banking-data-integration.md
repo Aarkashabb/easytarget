@@ -62,7 +62,7 @@ The stack is the Monobank API, Google Sheets API, HTTP requests, JavaScript for 
 - Transactions are categorized automatically.
 - A complete audit trail.
 
-The 5+ hours per month is the figure recorded for this case.
+The 5+ hours per month is the only figure recorded for this case. The main value is convenience: with several banking apps in use, everything is visible in one Google Sheet, with no extra logins.
 
 ## What to check before a similar build
 
