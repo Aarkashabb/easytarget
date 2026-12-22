@@ -1,6 +1,6 @@
 ---
 title: "Financial Reporting Automation: Pilot, Controls, Exceptions"
-description: "How to automate financial and management reporting: one controlled route, source checks, budget and plan-versus-actual variances, exception handling and owner handover."
+description: "How to automate financial and management reporting: one controlled route, source checks, budget and plan-vs-actual, exception handling and owner handover."
 date: 2026-09-30
 lastmod: 2026-11-11
 slug: "financial-reporting-automation"
