@@ -74,7 +74,7 @@ We do not publish the number of requests or the saved support hours, because the
 
 ## Related reading
 
-[How to calculate ROI for workflow automation](/en/blog/calculating-roi-workflow-automation/) shows how to value reduced support load. [CRM integration with n8n](/en/blog/integratsiya-crm/) covers the CRM side. Reference prices are on the [pricing](/en/tsiny/) page.
+[How to calculate ROI for workflow automation](/en/blog/calculating-roi-workflow-automation/) shows how to value reduced support load. [CRM integration with n8n](/en/blog/crm-integration/) covers the CRM side. Reference prices are on the [pricing](/en/tsiny/) page.
 
 ## FAQ
 
