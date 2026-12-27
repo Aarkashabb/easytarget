@@ -73,7 +73,7 @@ The 5+ hours per month is the only figure recorded for this case. The main value
 
 ## Related reading
 
-Banking data is sensitive. We describe the practices we use in [security best practices for no-code automation](/en/blog/security-best-practices-no-code-automation/). To estimate your own savings, read [how to calculate ROI for workflow automation](/en/blog/calculating-roi-workflow-automation/). See also [financial reporting automation](/en/blog/avtomatizatsiya-finansovoy-otchetnosti/).
+Banking data is sensitive. We describe the practices we use in [security best practices for no-code automation](/en/blog/security-best-practices-no-code-automation/). To estimate your own savings, read [how to calculate ROI for workflow automation](/en/blog/calculating-roi-workflow-automation/). See also [financial reporting automation](/en/blog/financial-reporting-automation/).
 
 ## FAQ
 
