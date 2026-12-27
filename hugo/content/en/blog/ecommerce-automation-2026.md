@@ -1,7 +1,7 @@
 ---
 title: "E-Commerce Automation: From Order to Delivery"
 date: 2026-06-09
-lastmod: 2026-11-27
+lastmod: 2026-12-22
 description: "Workflow designs for automating your online store: order processing, inventory sync, triggered customer messages, and reporting with N8N and Make."
 tags: ["E-commerce", "Automation", "N8N", "Make", "Shopify"]
 keywords: ["e-commerce automation", "order processing workflow", "inventory sync automation", "abandoned cart recovery"]
@@ -21,7 +21,7 @@ If you have not yet read the [complete guide to business process automation](/en
 
 Every minute of manual work is not just wasted time — it is a point of failure. Wrong status updates, missed customer emails, delayed inventory adjustments — each of these costs money and customer trust.
 
-A typical manual setup: a manager copies the order from the website into a spreadsheet, then calls the warehouse, then emails the customer, then updates the CRM. Four actions where a single automated trigger should do all of it in under 30 seconds.
+A typical manual setup: a manager copies the order from the website into a spreadsheet, then calls the warehouse, then emails the customer, then updates the CRM. Four actions where a single automated trigger could start all of them.
 
 ## Workflow 1: Automated New Order Processing
 
@@ -89,6 +89,47 @@ Once set up, the report is generated on a schedule, with no weekly manual data c
 
 ![Automated operational data collection and weekly report delivery](/images/blog/ecommerce-automation-operations-reporting.webp)
 
+## Failure Points That Break Order Automation
+
+The four workflows above work as long as data arrives the way you expect. These are the places where that assumption usually breaks, and what to build in from the start.
+
+### One order gets processed twice
+
+A webhook can be delivered more than once. Shopify, for example, says so in its documentation. Without protection the customer gets two emails and the warehouse gets two tasks. Store the ID of every processed order and check it in the first step of the workflow.
+
+### An order never arrives
+
+A webhook can also get lost. So alongside the event trigger you need a scheduled reconciliation: every hour or every day, pull orders through the API and compare them with what has already been processed.
+
+### The API does not return every record
+
+In our [Sitniks case](/en/portfolio/ecommerce-inventory-sync/), the workflow at first fetched only the first 50 orders. Runs finished successfully, but once sales grew, some products stopped appearing in the report. We raised the limit to 200. Check the number of records received, not just the run status, and plan for pagination.
+
+### Products do not match across systems
+
+A product name almost always differs somewhere between the store, the CRM and the spreadsheet. Agree on one key (SKU or ID) before launch. Unmatched records should go to a review list instead of disappearing.
+
+### The customer spots the error first
+
+In N8N, set up a separate error workflow (Error Trigger node). In Make, add error handlers to the scenario. The Telegram or Slack alert should name the order, the step and the error message.
+
+## What to Monitor After Launch
+
+| Signal | What it may mean | What to do |
+|--------|------------------|------------|
+| No runs for longer than usual | The webhook is disabled or the platform is not sending events | Check the webhook and run a reconciliation |
+| More orders in the store than processed | Lost events or a fetch limit | Process the difference, check pagination |
+| Many 429 errors | API rate limit exceeded | Add delays, batching and retries |
+| The unmatched product list keeps growing | New items without SKUs or different codes | Fix the product catalogue |
+
+## What to Prepare Before You Start
+
+- API access to the store, CRM, delivery service and email or SMS provider.
+- One product key (SKU or ID) across all systems.
+- A list of order statuses and what should happen at each one.
+- A person who receives error alerts and handles exceptions.
+- A few test orders: a normal one, out of stock, cancelled and returned.
+
 ## Which Tools to Use
 
 | Task | Recommended Tool | Alternative |
@@ -113,3 +154,25 @@ Do not try to automate everything at once. Here is the optimal sequence ordered 
 - **Month 2:** automated reporting and analytics
 
 Need help building your e-commerce automation? We design and launch full workflow cycles tailored to your store. [Book a free consultation →](https://calendly.com/blagoveshchenskyivan/30min)
+
+## FAQ
+
+### Can I automate a store that is not on Shopify?
+
+Yes, if the platform or CRM has an API or webhooks. In our case study, for example, sales data is pulled from the Sitniks CRM. Before starting, we check what data the API returns and what limits it has.
+
+### N8N or Make for an online store?
+
+Make is easier to launch because you do not need your own server. Self-hosted N8N gives more control over data and logic but needs maintenance. The choice depends on your operation volume and on who will support it.
+
+### Will inventory sync be instant?
+
+It depends on the platforms. With webhooks, the update starts right after the event. If a platform only allows API polling, it happens at intervals. Rate limits also affect speed, so keep safety stock for popular items.
+
+### What happens if a workflow stops?
+
+Orders stay in your store platform. After recovery, the scheduled reconciliation finds unprocessed orders and runs them again. This requires stored IDs of processed orders.
+
+### How much does e-commerce automation cost?
+
+It depends on the number of systems, the quality of their APIs and the rules for handling exceptions. See the [pricing](/en/tsiny/) page for reference points.
